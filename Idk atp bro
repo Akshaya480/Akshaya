@@ -1,3 +1,7 @@
+print("Hei, dette er feriegeneratoren. Den skal hjelpe deg med å finne det beste stedet for deg å dra på ferie. 
+Først vil du bli spurt når på året du skal dra. Deretter er det bare å taste inn prioriteringene dine når du blir spurt om det,
+fra 0 (ikke viktig) til 5 (viktigst). Så vil du få svaret ditt umiddelbart")
+
 class Land:
     def __init__(self, navn, temp, shopping, mat):
         self.navn = navn
