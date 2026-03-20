@@ -1,0 +1,27 @@
+class Land:
+    def __init__(self, navn, temp, shopping, mat):
+        self.navn = navn
+        self.temp = temp
+        self.shopping = shopping
+        self.mat = mat
+        
+Spain = Land("Spania", 5, 4, 5)
+France = Land("Frankrike", 3, 5, 4)
+
+T = int(input("Input temperatur (0-5): "))
+
+S = int(input("Input shopping (0-5): "))
+
+M = int(input("Input mat (0-5): "))
+
+
+if 0<= T and S and M <= 5:
+    if T == Spain.temp and S == Spain.shopping and M == Spain.mat:
+        print("Vi anbefaler at du drar til Spania!")
+    elif T == France.temp and S == France.shopping and M == France.mat:
+        print("Vi anbefaler å dra til Spania!")
+    else:
+        print ("Vi har ingen anbefalinger")
+else:
+    print ("Ønsker må være heltall mellom 0 og 5")
+    
