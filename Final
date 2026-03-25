@@ -1,0 +1,120 @@
+print("Hei, dette er feriegeneratoren. Start med å skrive inn når på året du vil reise.")
+
+Tid = input("Input tid på året (des-feb/mar-mai/jun-aug/sep-nov): ").lower()
+
+if Tid not in ("des-feb", "mar-mai", "jun-aug", "sep-nov"):
+    print ("Skriv inn ett av av alternativene for når du skal reise: des-feb/mar-mai/jun-aug/sep-nov. Prøv igjen.")
+
+else:
+    ønsker = ["ønsker"]
+         
+    ønsker.append(int(input("Input ønsket temperaturnivå, fra 0 (kaldt) til 5 (varmt): ")))
+    ønsker.append(int(input("Input shopping, fra 0 (ikke viktig), til 5 (viktigst): ")))
+    ønsker.append(int(input("Input mat (0-5): ")))
+    ønsker.append(int(input("Input natur (0-5): ")))
+    ønsker.append(int(input("Input mat (0-5): ")))
+    ønsker.append(int(input("Input museer_og_attraksjoner (0-5): ")))
+    
+    totalscore = []
+
+    if Tid == "des-feb":
+        
+        ønsker.append(int(input("Input vinteraktiviteter (0-5): ")))
+        ønsker.append(int(input("Input winter_escape (0-5): ")))
+
+        Landvinter = [["Finland", 0, 2, 3, 4, 4, 5, 0],
+                      ["Island", 1, 2, 3, 5, 5, 5, 0],
+                      ["Sveits", 1, 4, 4, 5, 4, 5, 0],
+                      ["Østerrike", 1, 3, 4, 4, 4, 5, 0],
+                      ["Canada", 0, 4, 4, 3, 4, 5, 0, 0],
+                      
+                      ["Thailand", 5, 5, 5, 4, 4, 0, 5],
+                      ["Sri Lanka", 5, 3, 4, 4, 4, 0, 5],
+                      ["De Forente Arabiske Emirater", 5, 5, 4, 2, 4, 1, 4],
+                      ["Egypt", 5, 3, 3, 3, 5, 0, 5],
+                      ["Malta", 4, 3, 4, 4, 5, 1, 5]]
+
+        for land in Landvinter:
+            score = 0
+            for i in range(1,7):
+                score += abs(ønsker[i]-land[i])
+            totalscore.append(score)
+         
+        print("Vi anbefaler at du drar til",(Landvinter[totalscore.index(min(totalscore))][0]))    
+
+
+    elif Tid == "mar-mai":
+        ønsker.append(int(input("Input vinteraktiviteter (0-5): ")))
+        ønsker.append(int(input("Input strand (0-5): ")))
+
+        totalscore = []
+
+        Landvår = [["Vietnam", 5, 4, 5, 4, 4, 0, 5],
+                   ["Italia", 3, 4, 5, 4, 5, 1, 4],
+                   ["Frankrike", 3, 5, 5, 4, 5, 1, 4],
+                   ["Sør Korea", 4, 5, 5, 3, 4, 3, 4],
+                   ["Tyrkia", 4, 4, 4, 3, 4, 0, 5],
+                   ["Marokko", 4, 4, 5, 3, 4, 1, 3],
+                   ["Thailand", 5, 5, 5, 3, 4, 0, 5],
+                   ["Mexico", 5, 4, 5, 4, 4, 0, 5],
+                   ["Nederland", 4, 4, 3, 5, 4, 2, 4],
+                   ["Japan", 4, 5, 5, 5, 4, 4, 4]]
+
+        for land in Landvår:
+            score = 0
+            for i in range(1,7):
+                score += abs(ønsker[i]-land[i])
+            totalscore.append(score)
+         
+        print("Vi anbefaler at du drar til",(Landvår[totalscore.index(min(totalscore))][0]))
+
+    elif Tid == "jun-aug":
+
+        ønsker.append(int(input("Input strand (0-5): ")))
+
+        totalscore = []
+
+        Landsommer = [["Spania", 5, 4, 4, 4, 4, 5],
+                      ["Italia", 5, 4, 5, 4, 5, 5],
+                      ["Frankrike", 4, 5, 5, 4, 5, 4],
+                      ["Hellas", 5, 3, 5, 4, 4, 5],
+                      ["Tyrkia", 5, 4, 4, 3, 4, 5],
+                      ["Portugal", 5, 3, 4, 4, 4, 5],
+                      ["Kroatia", 5, 3, 4, 4, 4, 5],
+                      ["Thailand", 5, 5, 5, 3, 4, 5],
+                      ["Mexico", 5, 4, 5, 3, 4, 5],
+                      ["Ecuador", 5, 4, 3, 5, 4, 5],]
+
+        for land in Landsommer:
+            score = 0
+            for i in range(1,6):
+                score += abs(ønsker[i]-land[i])
+            totalscore.append(score)
+         
+        print("Vi anbefaler at du drar til",(Landsommer[totalscore.index(min(totalscore))][0]))
+
+    elif Tid == "sep-nov":
+        
+        ønsker.append(int(input("Input vinteraktiviteter (0-5): ")))
+        ønsker.append(int(input("Input strand (0-5): ")))
+      
+        totalscore = []
+
+        Landhøst = [["Phillipines", 5, 3, 4, 4, 3, 0, 5],
+                    ["Tunisia", 4, 3, 4, 2, 3, 0, 4],
+                    ["Bulgaria", 3, 2, 3, 4, 3, 3, 4],
+                    ["Jordan", 4, 3, 4, 1, 5, 0, 2],
+                    ["Mauritius", 5, 3, 4, 4, 3, 0, 5],
+                    ["Madagascar", 5, 2, 3, 4, 3, 0, 5],
+                    ["Kenya", 4, 3, 4, 4, 4, 0, 3],
+                    ["Kapp Verde", 5, 2, 3, 3, 3, 0, 5],
+                    ["Georgia", 3, 2, 4, 4, 4, 4, 1],
+                    ["Tyskland", 3, 4, 3, 3, 3, 3, 3]]
+
+        for land in Landhøst:
+            score = 0
+            for i in range(1,7):
+                score += abs(ønsker[i]-land[i])
+            totalscore.append(score)
+         
+        print("Vi anbefaler at du drar til",(Landhøst[totalscore.index(min(totalscore))][
